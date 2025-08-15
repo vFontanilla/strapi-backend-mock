@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_profiles",
+  "info": {
+    "singularName": "user-profile",
+    "pluralName": "user-profiles",
+    "displayName": "User_Profile"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "tenant": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tenant.tenant",
+      "inversedBy": "user_profiles"
+    },
+    "role": {
+      "type": "enumeration",
+      "enum": [
+        "owner",
+        "admin",
+        "member"
+      ]
+    },
+    "fullName": {
+      "type": "text"
+    }
+  }
+}
